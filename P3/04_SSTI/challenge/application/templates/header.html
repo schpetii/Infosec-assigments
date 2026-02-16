@@ -1,0 +1,32 @@
+<header class="header-area header-sticky">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav class="main-nav">
+                    <!-- ***** Logo Start ***** -->
+                    <a href="{{ url_for('app.index') }}" class="logo">
+                        <img src="/static/assets/images/logo.png" alt="">
+                    </a>
+                    <!-- ***** Logo End ***** -->
+                    <!-- ***** Menu Start ***** -->
+                    <ul class="nav">
+                        <li><a href="{{ url_for('app.index') }}">Home</a></li>
+                        <li><a href="{{ url_for('app.about') }}">About</a></li>
+                        <li><a href="{{ url_for('app.deals') }}">Deals</a></li>
+                        {% if current_user.is_authenticated %}
+                        <li><a href="{{ url_for('app.reservation') }}">Reservation</a></li>
+                        <li><a href="{{ url_for('app.reservation') }}">Book Yours</a></li>
+                        <li><a href="{{ url_for('app.logout') }}">Logout</a></li>
+                        {% else %}
+                        <li><a href="{{ url_for('app.login') }}">Login</a></li>
+                        {% endif %}
+                    </ul>
+                    <a class='menu-trigger'>
+                        <span>Menu</span>
+                    </a>
+                    <!-- ***** Menu End ***** -->
+                </nav>
+            </div>
+        </div>
+    </div>
+</header>

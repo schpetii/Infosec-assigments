@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LumaPay | Transfer Lock</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.min.css') }}" />
+</head>
+
+<body>
+  <!--  Body Wrapper -->
+  <div class="page-wrapper" id="main-wrapper" data-layout="vertical" data-navbarbg="skin6" data-sidebartype="full"
+    data-sidebar-position="fixed" data-header-position="fixed">
+    <!-- Sidebar Start -->
+    <!-- Sidebar scroll-->
+    {% include 'sidebar.html' %}
+    <!-- End Sidebar scroll-->
+    <!--  Sidebar End -->
+    <!--  Main wrapper -->
+    <div class="body-wrapper">
+      <div class="container-fluid">
+        <div class="container-fluid">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title fw-semibold mb-4">Send a message to the admin</h5>
+              <div class="card">
+                <div class="card-body">
+                  <div class="alert alert-warning" role="alert">
+                    Unfortunately, transfers are currently paused due to a system safeguard. If your request is urgent, please contact the administrator.
+                  </div>
+                  <form method="post" action="{{ url_for('app.safeguard') }}">
+                    <div class="mb-3">
+                      <label for="exampleInputEmail1" class="form-label">Name</label>
+                      <input type="text" name="username" class="form-control" id="exampleInputEmail1" aria-describedby="nameHelp">
+                      <div id="nameHelp" class="form-text">Please enter your username.</div>
+                    </div>
+                    <div class="mb-3">
+                      <label for="exampleInputEmail2" class="form-label">Message</label>
+                      <textarea name="message" class="form-control" id="exampleInputEmail2" aria-describedby="messageHelp"></textarea>
+                      <div id="messageHelp" class="form-text">Message to the admin.</div>
+                    </div>
+                    {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                      <p><div class="text-danger">{{ messages[0] }}</div></p>
+                    {% endif %}
+                    {% endwith %}
+                    <button type="submit" class="btn btn-primary">Send</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {% for message in messages %}
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title fw-semibold mb-4">Message by {{ message.name }}</h5>
+              <div class="card">
+                <div class="card-body">
+                  {{ message.message|safe }}
+                </div>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="{{ url_for('static', filename='libs/jquery/dist/jquery.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='libs/bootstrap/dist/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/sidebarmenu.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.min.js') }}"></script>
+</body>
+
+</html>

@@ -1,0 +1,122 @@
+---
+###############################################################
+#                   Authelia configuration                    #
+###############################################################
+
+jwt_secret: e7o43W8pmOaJQA6XbCVjMpavYo6mfCPa2jQkVDDaKM1LnsD4co
+default_redirection_url: http://this-is.not-used-for-the-challenge.com
+
+log:
+  level: debug
+
+server:
+  port: 8012
+  disable_healthcheck: true
+
+totp:
+  issuer: authelia.com
+
+authentication_backend:
+  password_reset.disable: true
+  file:
+    path: /config/users_database.yml
+
+access_control:
+  default_policy: one_factor
+
+session:
+  secret: Zd1dj3f1N7hSa6DMQZc5algFY0rgx1qkSOn190kdyry2xZyytH
+  domain: localhost
+  remember_me_duration: -1
+
+regulation:
+  max_retries: 3
+  find_time: 120
+  ban_time: 300
+
+storage:
+  encryption_key: rBLh1aItGOPknaFUPxHM9LJrdDN9cBESkhumA3TxSVGlcypejI
+  local:
+    path: /config/db.sqlite3
+
+notifier:
+  filesystem:
+    filename: /config/notification.txt
+
+identity_providers:
+  oidc:
+    hmac_secret: HlWisq1pbzcigaIvKuD6QjqJ3cgPjFwRIpH2ZzRPnWCUXBl4Aq
+    issuer_private_key: |
+      -----BEGIN RSA PRIVATE KEY-----
+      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
+      -----END RSA PRIVATE KEY-----
+    enable_client_debug_messages: true
+    clients:
+      - id: infosec-web
+        secret: q8YxJy06QJbt4JBpOICke5QuZyJOVJyFfOTQhRvUbebPkeBAfR
+        authorization_policy: one_factor
+        scopes:
+          - openid
+          - groups
+          - email
+          - profile
+        redirect_uris:
+          - http://localhost:8011/callback/connect
+          - http://localhost:8011/callback/login
+        grant_types:
+          - refresh_token
+          - authorization_code
+        response_types:
+          - code
+        response_modes:
+          - form_post
+          - query
+          - fragment

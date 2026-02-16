@@ -1,0 +1,11 @@
+services:
+  lfi:
+    build: "challenge/."
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - 8002:8002

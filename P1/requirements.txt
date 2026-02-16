@@ -1,0 +1,9 @@
+colorama
+cryptography
+ecdsa
+psutil
+pytest
+pytest-timeout
+scipy
+pillow
+click

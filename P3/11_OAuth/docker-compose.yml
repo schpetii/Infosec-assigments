@@ -1,0 +1,17 @@
+services:
+  oauth:
+    build: "challenge/web/."
+    tmpfs: /tmp
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - 8011:8011
+
+  authelia:
+    build: "challenge/authelia/."
+    ports:
+      - 8012:8012

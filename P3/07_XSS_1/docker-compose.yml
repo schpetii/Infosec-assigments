@@ -1,0 +1,36 @@
+services:
+  xss1:
+    build: "challenge/web/."
+    tmpfs: /tmp
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - 8007:8007
+
+  victim:
+    build: "challenge/victim/."
+    depends_on:
+      - selenium
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  selenium:
+    image: selenium/standalone-chromium:131.0-chromedriver-131.0-20241127 
+    shm_size: 2gb
+    depends_on:
+      - xss1
+    environment:
+      - SE_OPTS=--log-level WARNING
+      - SE_ENABLE_TRACING=false
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

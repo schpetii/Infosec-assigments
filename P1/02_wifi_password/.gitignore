@@ -1,0 +1,6 @@
+*.enc
+*.key
+challenge_solution
+challenge_solution.key
+challenge
+*.json

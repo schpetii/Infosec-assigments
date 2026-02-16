@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Source Checkr - SSRF as a Service</title>
+
+    <!--Google font-->
+    <link href="https://fonts.googleapis.com/css?family=K2D:300,400,500,700,800" rel="stylesheet">
+
+    <!-- Bootstrap CSS / Color Scheme -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.css') }}">
+</head>
+<body>
+
+<!--Header Section-->
+<section class="bg-gradient pt-5 pb-6">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 d-flex flex-row align-items-center justify-content-between">
+                <div class="heading-brand">Source Checkr</div>
+            </div>
+        </div>
+        <div class="row mt-6">
+            <div class="col-md-8 mx-auto text-center">
+                <h1>View the source code of any website!</h1>
+                <form action="#">
+                    <input id="url-input" type="url" name="url" placeholder="https://www.google.com" required>
+                    <button id="submit-button" class="btn btn-success svg-icon"><em class="mr-2" data-feather="code"></em> View Source</button>
+                </form>
+            </div>
+        </div>
+        <div class="row mt-5">
+            <div class="col-md-9 mx-auto">
+                <div class="code-window">
+                    <div class="dots">
+                        <div class="red"></div>
+                        <div class="orange"></div>
+                        <div class="green"></div>
+                    </div>
+                    <pre class="language-html line-numbers"><code id="source-view" class="language-html">&lt;&excl;DOCTYPE html&gt;&NewLine;&lt;html lang&equals;&quot;en&quot;&gt;&NewLine;&lt;head&gt;&NewLine;    &lt;meta charset&equals;&quot;UTF-8&quot;&gt;&NewLine;    &lt;title&gt;Document&lt;&sol;title&gt;&NewLine;&lt;&sol;head&gt;&NewLine;&lt;body&gt;&NewLine;    &period;&period;&period;&NewLine;&lt;&sol;body&gt;&NewLine;&lt;&sol;html&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!--footer-->
+<footer class="py-5 bg-light">
+    <div class="container">
+        <div class="row my-2">
+            <div class="col-md-9 mx-auto text-muted text-center small-xl">
+                &copy; 2024 Source Checkr - All Rights Reserved
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+<script src="{{ url_for('static', filename='js/jquery-3.2.1.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/feather.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/prism.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/prism-line-numbers.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+</body>
+</html>

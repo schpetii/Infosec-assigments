@@ -1,0 +1,9 @@
+nonce
+*.authenc
+key
+challenge_solution
+challenge
+*.license
+*.key
+*.nonce
+*.authdec

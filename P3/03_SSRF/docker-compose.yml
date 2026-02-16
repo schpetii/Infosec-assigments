@@ -1,0 +1,20 @@
+services:
+  ssrf:
+    build: "challenge/web/."
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - 8003:8003
+
+  vault:
+      build: "challenge/vault/."
+      environment:
+        - PYTHONDONTWRITEBYTECODE=1
+      security_opt:
+        - no-new-privileges:true
+      cap_drop:
+        - ALL

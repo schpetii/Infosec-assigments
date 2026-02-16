@@ -1,0 +1,5 @@
+pwntools
+pytest-timeout
+six
+numpy
+docker
